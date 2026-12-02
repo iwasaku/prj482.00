@@ -118,12 +118,22 @@ var SoundFx = {
     if (!asset) return;
     var inst = asset.clone ? asset.clone() : asset;
     inst.loop = true;
-    var vol = this.master * (this.groups.bgm != null ? this.groups.bgm : 0.4);
-    inst.volume = Math.max(0, Math.min(1, vol));
+    this.bgmBase = this.master * (this.groups.bgm != null ? this.groups.bgm : 0.4);
+    this.bgmDuck = 1;
+    inst.volume = Math.max(0, Math.min(1, this.bgmBase));
     try {
       inst.play();
       this.bgm = inst;
     } catch (e) { /* ignore */ }
+  },
+
+  setBgmDuck: function (on) {
+    var next = on ? 0.35 : 1;
+    if (this.bgmDuck === next) return;
+    this.bgmDuck = next;
+    if (!this.bgm) return;
+    var vol = (this.bgmBase != null ? this.bgmBase : 0.3) * next;
+    this.bgm.volume = Math.max(0, Math.min(1, vol));
   },
 
   play: function (name, opt) {

@@ -881,8 +881,8 @@ phina.define('VersusScene', {
       strokeWidth: 4,
     }).addChildTo(this).setPosition(SCREEN_WIDTH / 2, 94);
 
-    this.p1WinMarks = this._winMarks(24, 58, 0);
-    this.p2WinMarks = this._winMarks(SCREEN_WIDTH - 24, 58, 1);
+    this.p1WinMarks = this._winMarks(40, 58, 0);
+    this.p2WinMarks = this._winMarks(SCREEN_WIDTH - 40, 58, 1);
 
     this.p1Gauge = SuperGauge({
       side: 'left',
@@ -1067,6 +1067,8 @@ phina.define('VersusScene', {
   update: function (app) {
     GamepadHub.poll();
     this._updateInputHistory();
+    var announce = !!(this.introPhase || this.fadePhase || (this.koLabel && this.koLabel.text));
+    SoundFx.setBgmDuck(announce);
     if (this.demo) {
       var kb = app.keyboard;
       var any = kb.getKeyDown('space') || GamepadHub.startDown() ||
