@@ -104,8 +104,8 @@ phina.define('CpuController', {
       return;
     }
     if (air && dist < 170 && opponent.vy > -2) {
-      if (f.gauge >= 100 && dist < 110 && Math.random() < this.superRate) this._set(this._super());
-      else if (!mistake && Math.random() < this.specialRate) this._set(this._special('up'));
+      if (this._canSpecial('down') && dist < 110 && Math.random() < this.superRate) this._set(this._super());
+      else if (!mistake && Math.random() < this.specialRate && this._canSpecial('up')) this._set(this._special('up'));
       else this._set(this._block(false, 12));
       return;
     }
@@ -113,16 +113,22 @@ phina.define('CpuController', {
       this._set(dist < 62 ? this._throw() : this._poke());
       return;
     }
-    if (f.gauge >= 100 && dist < 100 && opponent.state !== 'hit' && Math.random() < this.superRate) {
+    if (this._canSpecial('down') && dist < 100 && opponent.state !== 'hit' && Math.random() < this.superRate) {
       this._set(this._super());
       return;
     }
     if (dist > 230) {
-      this._set(Math.random() < this.specialRate ? this._special('forward') : this._walk(16));
+      this._set(Math.random() < this.specialRate && this._canSpecial('forward') ? this._special('forward') : this._walk(16));
       return;
     }
     if (dist > 96) {
-      this._set(Math.random() < 0.35 ? (Math.random() < 0.55 ? this._kick() : this._kickHeavy()) : this._walk(8));
+      if (dist < 210 && Math.random() < this.specialRate * 0.55 && this._canSpecial('back')) {
+        this._set(this._special('back'));
+      } else if (Math.random() < 0.35) {
+        this._set(Math.random() < 0.55 ? this._kick() : this._kickHeavy());
+      } else {
+        this._set(this._walk(8));
+      }
       return;
     }
     var roll = Math.random();
@@ -175,6 +181,15 @@ phina.define('CpuController', {
     return { cancelable: false, steps: [{ frames: 2, fwd: true, heavyHeld: true }, { frames: 1, fwd: true, light: true, heavyHeld: true }, { frames: 6 }] };
   },
 
+
+  _canSpecial: function (dir) {
+    var g = this.fighter.gauge;
+    if (dir === 'up') return true;
+    if (dir === 'forward') return g >= 67;
+    if (dir === 'back') return g >= 33;
+    if (dir === 'down') return g >= 100;
+    return false;
+  },
   _special: function (dir) {
     var step = { frames: 1, special: true };
     if (dir === 'forward') step.fwd = true;
