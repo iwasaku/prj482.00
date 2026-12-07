@@ -154,6 +154,10 @@ var SoundFx = {
       this.play('whoosh');
       return;
     }
+    if (move.voice) {
+      this.play(move.voice);
+      return;
+    }
     if (move.projectile) this.play('hadou');
     else if (move.launch) this.play('shoryu');
     else if (move.super) this.play('whoosh_heavy');

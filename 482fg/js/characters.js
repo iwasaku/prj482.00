@@ -22,6 +22,19 @@ var CHARACTER_ROSTER = [
     hadouPath: 'assets/image/hadou_murata.png',
     stage: 'night',
     stats: { speed: 4.2, jump: -14.5, hp: 100 },
+    moves: {
+      hadou: {
+        anim: 'attack_hadou',
+        damage: 14, startup: 14, active: 1, recovery: 22,
+        knockback: 4.5, hitstun: 18,
+        boxW: 40, boxH: 28, boxX: 50, boxY: -70,
+        projectile: true,
+        projectileDelay: 12,
+        projectileSpeed: 7,
+        gaugeCost: 67,
+        voice: 'hadou_murata',
+      },
+    },
   },
   {
     id: 'asumi',
@@ -102,6 +115,20 @@ var CHARACTER_ROSTER = [
 
 ];
 
+// 各キャラの必殺技を現在の定義からコピー（後で個別に変更可能）
+// ボイス名は hadou_<id> 等。実ファイルは共通のものを指す
+(function () {
+  var kinds = ['hadou', 'shoryu', 'tatsu', 'shungoku'];
+  CHARACTER_ROSTER.forEach(function (chara) {
+    chara.moves = chara.moves || {};
+    kinds.forEach(function (kind) {
+      var base = Object.assign({}, MOVES[kind], chara.moves[kind] || {});
+      if (!base.voice) base.voice = kind + '_' + chara.id;
+      chara.moves[kind] = base;
+    });
+  });
+})();
+
 function getCharacter(id) {
   for (var i = 0; i < CHARACTER_ROSTER.length; i++) {
     if (CHARACTER_ROSTER[i].id === id) return CHARACTER_ROSTER[i];
@@ -134,6 +161,19 @@ function collectCharacterAssets(base) {
       assets.image[chara.hadou] = chara.hadouPath || ('assets/image/' + chara.hadou + '.png');
     }
     if (chara.ssPath) assets.spritesheet[chara.ss] = chara.ssPath;
+    var voiceFiles = {
+      hadou: 'assets/sound/hadou.mp3',
+      shoryu: 'assets/sound/shoryu.mp3',
+      tatsu: 'assets/sound/tatsu.mp3',
+      shungoku: 'assets/sound/whoosh_heavy.mp3',
+    };
+    var voiceOverride = {
+      murata: { hadou: 'assets/sound/hadou_murata.mp3' },
+    };
+    Object.keys(voiceFiles).forEach(function (kind) {
+      var path = (voiceOverride[chara.id] && voiceOverride[chara.id][kind]) || voiceFiles[kind];
+      assets.sound[kind + '_' + chara.id] = path;
+    });
   });
   return assets;
 }

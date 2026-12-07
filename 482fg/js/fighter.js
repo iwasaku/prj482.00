@@ -452,8 +452,10 @@ phina.define('Fighter', {
     for (var i = 0; i < COMMANDS.length; i++) {
       var cmd = COMMANDS[i];
       if (cmd.dir !== dir) continue;
-      if (!this.moves[cmd.move]) continue;
-      if (cmd.gauge && !this.canSpendGauge(cmd.gauge)) {
+      var data = this.moves[cmd.move];
+      if (!data) continue;
+      var cost = data.gaugeCost != null ? data.gaugeCost : (cmd.gauge || 0);
+      if (cost && !this.canSpendGauge(cost)) {
         this.gaugeDeny = 12;
         SoundFx.play('ui_move');
         return false;
