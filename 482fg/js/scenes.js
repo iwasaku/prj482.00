@@ -182,8 +182,8 @@ phina.define('OptionScene', {
     }).addChildTo(this).setPosition(this.gridX.center(), 80);
 
     this.menuLabels = [];
-    var items = ['同担拒否', 'ボタン配置', 'VS CPU', 'ステージ選択', 'ラウンド時間', 'BGM', 'キャッシュ再読み込み', 'タイトルへ戻る'];
-    var itemY = [140, 180, 220, 260, 300, 340, 380, 470];
+    var items = ['同担拒否', 'ボタン配置', 'VS CPU', 'ラウンド時間', 'BGM', 'キャッシュ再読み込み', 'タイトルへ戻る'];
+    var itemY = [140, 185, 230, 275, 320, 365, 470];
     for (var i = 0; i < items.length; i++) {
       var lb = Label({
         text: items[i],
@@ -258,12 +258,6 @@ phina.define('OptionScene', {
       this.menuLabels[i].fontSize = on ? 36 : 30;
     }
     this.valueLabel.visible = false;
-    if (this.stageLabels && this.mode !== 'stage') {
-      for (var sj = 0; sj < this.stageLabels.length; sj++) {
-        this.stageLabels[sj].hide();
-        this.stageValues[sj].hide();
-      }
-    }
     for (var c = 0; c < this.cpuLabels.length; c++) {
       this.cpuLabels[c].visible = this.mode === 'cpu';
       this.cpuValues[c].visible = this.mode === 'cpu';
@@ -272,9 +266,9 @@ phina.define('OptionScene', {
       this.titleLabel.text = 'OPTION';
       this.subTitle.hide();
       for (var r = 0; r < this.roleLabels.length; r++) this.roleLabels[r].hide();
-      this.prompt.text = this.menuIndex === 7
+      this.prompt.text = this.menuIndex === 6
         ? 'SPACE / START でタイトルへ'
-        : (this.menuIndex === 6
+        : (this.menuIndex === 5
           ? 'SPACE / START でキャッシュ削除＆再読み込み'
           : 'SPACE / START で開始');
     } else if (this.mode === 'roundtime') {
@@ -311,37 +305,6 @@ phina.define('OptionScene', {
         this.cpuValues[c].fill = on ? '#ffe08a' : '#aaa';
       }
       this.prompt.text = '←→ で切り替え    ESC / SELECT で戻る';
-    } else if (this.mode === 'stage') {
-      this.titleLabel.text = 'ステージ選択';
-      this.valueLabel.visible = false;
-      this.subTitle.hide();
-      for (var r = 0; r < this.roleLabels.length; r++) this.roleLabels[r].hide();
-      var s2 = GAME_OPTIONS.stageSelect2p || 'random';
-      var sc = GAME_OPTIONS.stageSelectCpu || 'random';
-      var l2 = s2 === 'on' ? 'ON' : (s2 === 'random' ? 'ランダム' : (getStage(s2).name || s2));
-      var lc = sc === 'perChar' ? 'キャラごと' : (sc === 'random' ? 'ランダム' : (getStage(sc).name || sc));
-      if (!this.stageLabels) {
-        this.stageLabels = [];
-        this.stageValues = [];
-        var names = ['VS 2P', 'VS CPU'];
-        for (var si = 0; si < 2; si++) {
-          var sl = Label({ text: names[si], fontSize: 28, fill: '#fff' }).addChildTo(this).setPosition(this.gridX.center() - 160, 200 + si * 60);
-          this.stageLabels.push(sl);
-          var sv = Label({ text: '', fontSize: 28, fill: '#ffe08a', fontWeight: 'bold' }).addChildTo(this).setPosition(this.gridX.center() + 180, 200 + si * 60);
-          this.stageValues.push(sv);
-        }
-      }
-      var vals = [l2, lc];
-      for (var si = 0; si < 2; si++) {
-        var on = si === (this.stageIndex || 0);
-        this.stageLabels[si].show();
-        this.stageLabels[si].fill = on ? '#ffe08a' : '#888';
-        this.stageLabels[si].fontSize = on ? 32 : 26;
-        this.stageValues[si].show();
-        this.stageValues[si].text = vals[si];
-        this.stageValues[si].fill = on ? '#ffe08a' : '#aaa';
-      }
-      this.prompt.text = '↑↓ で選択  ←→ で切り替え    ESC / SELECT で戻る';
     } else if (this.mode === 'bgm') {
       this.titleLabel.text = 'BGM';
       this.valueLabel.visible = false;
@@ -382,7 +345,6 @@ phina.define('OptionScene', {
     else if (this.mode === 'roundtime') this._updateRoundTime(kb);
     else if (this.mode === 'reject') this._updateReject(kb);
     else if (this.mode === 'cpu') this._updateCpu(kb);
-    else if (this.mode === 'stage') this._updateStage(kb);
     else if (this.mode === 'bgm') this._updateBgm(kb);
     else if (this.mode === 'player') this._updatePlayer(kb);
     else this._updateAssign(kb);
@@ -392,7 +354,7 @@ phina.define('OptionScene', {
     var up = kb.getKeyDown('up') || kb.getKeyDown('w') || GamepadHub.down(0, 'up');
     var down = kb.getKeyDown('down') || kb.getKeyDown('s') || GamepadHub.down(0, 'down');
     if (up || down) {
-      this.menuIndex = (this.menuIndex + (down ? 1 : -1) + 8) % 8;
+      this.menuIndex = (this.menuIndex + (down ? 1 : -1) + 7) % 7;
       SoundFx.play('ui_move');
       this._refresh();
     }
@@ -408,17 +370,14 @@ phina.define('OptionScene', {
         this.mode = 'cpu';
         this._refresh();
       } else if (this.menuIndex === 3) {
-        this.mode = 'stage';
-        this._refresh();
-      } else if (this.menuIndex === 4) {
         this.mode = 'roundtime';
         this._refresh();
-      } else if (this.menuIndex === 5) {
+      } else if (this.menuIndex === 4) {
         this.mode = 'bgm';
         this._refresh();
-      } else if (this.menuIndex === 6) {
+      } else if (this.menuIndex === 5) {
         this._forceReloadCache();
-      } else if (this.menuIndex === 7) {
+      } else if (this.menuIndex === 6) {
         this.exit({ nextLabel: 'title' });
       }
     }
@@ -505,51 +464,6 @@ phina.define('OptionScene', {
     if (kb.getKeyDown('escape') || GamepadHub.selectDown()) {
       SoundFx.play('ui_ok');
       this.mode = 'menu';
-      this._refresh();
-    }
-  },
-
-  _updateStage: function (kb) {
-    var up = kb.getKeyDown('up') || kb.getKeyDown('w') || GamepadHub.down(0, 'up');
-    var down = kb.getKeyDown('down') || kb.getKeyDown('s') || GamepadHub.down(0, 'down');
-    if (up || down) {
-      this.stageIndex = ((this.stageIndex || 0) + (down ? 1 : -1) + 2) % 2;
-      SoundFx.play('ui_move');
-      this._refresh();
-    }
-    var left = kb.getKeyDown('left') || kb.getKeyDown('a') || GamepadHub.down(0, 'left');
-    var right = kb.getKeyDown('right') || kb.getKeyDown('d') || GamepadHub.down(0, 'right');
-    if (left || right) {
-      if ((this.stageIndex || 0) === 0) {
-        var list = ['on', 'random'];
-        for (var i = 0; i < STAGE_ROSTER.length; i++) list.push(STAGE_ROSTER[i].id);
-        var cur = GAME_OPTIONS.stageSelect2p || 'random';
-        var idx = list.indexOf(cur);
-        if (idx < 0) idx = 1;
-        idx = (idx + (right ? 1 : -1) + list.length) % list.length;
-        GAME_OPTIONS.stageSelect2p = list[idx];
-      } else {
-        var list2 = ['perChar', 'random'];
-        for (var j = 0; j < STAGE_ROSTER.length; j++) list2.push(STAGE_ROSTER[j].id);
-        var cur2 = GAME_OPTIONS.stageSelectCpu || 'random';
-        var idx2 = list2.indexOf(cur2);
-        if (idx2 < 0) idx2 = 1;
-        idx2 = (idx2 + (right ? 1 : -1) + list2.length) % list2.length;
-        GAME_OPTIONS.stageSelectCpu = list2[idx2];
-      }
-      saveGameOptions();
-      SoundFx.play('ui_move');
-      this._refresh();
-    }
-    if (kb.getKeyDown('escape') || GamepadHub.selectDown()) {
-      SoundFx.play('ui_ok');
-      this.mode = 'menu';
-      if (this.stageLabels) {
-        for (var si = 0; si < this.stageLabels.length; si++) {
-          this.stageLabels[si].hide();
-          this.stageValues[si].hide();
-        }
-      }
       this._refresh();
     }
   },
@@ -735,19 +649,17 @@ phina.define('VersusScene', {
       options = options || {};
       options.p1Id = ids[i1];
       options.p2Id = ids[i2];
-      options.stageId = pickRandomStage().id;
       this.cpuMode = true;
     }
 
     var p1Data = getCharacter(options && options.p1Id);
     var p2Data = getCharacter(options && options.p2Id);
-    this.stageData = (options && options.stageId) ? getStage(options.stageId) : pickRandomStage();
-    this.fixedStageId = options && options.stageId;
-    this.stageMode = options && options.stageMode;
+    // ROUND 1 is always Shibuya
+    this.stageData = getStage(SHIBUYA_ID);
     if (this.demo) SoundFx.stopBgm();
     else SoundFx.playBgm(this.stageData.image);
 
-    Sprite(this.stageData.image)
+    this.stageSprite = Sprite(this.stageData.image)
       .addChildTo(this)
       .setOrigin(0.5, 0.5)
       .setPosition(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2);
@@ -1466,9 +1378,34 @@ phina.define('VersusScene', {
     this.round += 1;
     this.roundLabel.text = 'ROUND ' + this.round;
     this.koLabel.text = '';
+    this._changeStage(pickNonShibuyaStage());
     this.p1.resetRound(260, 1);
     this.p2.resetRound(700, -1);
     this._updateHud();
+  },
+
+  _changeStage: function (stage) {
+    if (!stage) return;
+    this.stageData = stage;
+    if (this.stageSprite) this.stageSprite.remove();
+    this.stageSprite = Sprite(stage.image)
+      .setOrigin(0.5, 0.5)
+      .setPosition(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2);
+    this.stageSprite.addChildTo(this);
+    // move to bottom (index 0)
+    var ch = this.children;
+    var idx = ch.indexOf(this.stageSprite);
+    if (idx > 0) {
+      ch.splice(idx, 1);
+      ch.unshift(this.stageSprite);
+    }
+    // rain
+    if (this.rainDrops && this.rainDrops.length) {
+      for (var i = 0; i < this.rainDrops.length; i++) this.rainDrops[i].remove();
+      this.rainDrops = [];
+    }
+    if (stage.rain) this._createRain();
+    if (!this.demo) SoundFx.playBgm(stage.image);
   },
 
   _beginFadeOut: function () {
@@ -1534,8 +1471,7 @@ phina.define('VersusScene', {
           cpuQueue: this.cpuQueue,
           cpuIndex: next,
           survival: this.survival,
-          stageId: this.stageMode === 'perChar' ? ((getCharacter(this.cpuQueue[next]) || {}).stage || null) : (this.fixedStageId || null),
-          stageMode: this.stageMode,
+
           p1Hp: this.survival ? this.p1.hp : null,
         });
         return;
@@ -1576,77 +1512,6 @@ phina.define('VersusScene', {
     this.introLabel.text = '';
     this.p1.wakeUp();
     this.p2.wakeUp();
-  },
-});
-
-phina.define('StageSelectScene', {
-  superClass: 'DisplayScene',
-
-  init: function (options) {
-    this.superInit(options);
-    this.backgroundColor = '#12151c';
-    this.options = options || {};
-    this.index = 0;
-    this.roster = STAGE_ROSTER;
-
-    Label({
-      text: 'STAGE SELECT',
-      fontSize: 32,
-      fill: '#fff',
-      fontWeight: 'bold',
-    }).addChildTo(this).setPosition(SCREEN_WIDTH / 2, 40);
-
-    this.nameLabel = Label({
-      text: '',
-      fontSize: 28,
-      fill: '#ffe08a',
-      fontWeight: 'bold',
-    }).addChildTo(this).setPosition(SCREEN_WIDTH / 2, 100);
-
-    this.preview = Sprite(this.roster[0].image)
-      .addChildTo(this)
-      .setPosition(SCREEN_WIDTH / 2, 280);
-    this.preview.width = 480;
-    this.preview.height = 270;
-
-    Label({
-      text: '←→ で選択    SPACE / START で決定',
-      fontSize: 16,
-      fill: '#aaa',
-    }).addChildTo(this).setPosition(SCREEN_WIDTH / 2, 500);
-
-    this._refresh();
-  },
-
-  _refresh: function () {
-    var s = this.roster[this.index];
-    this.nameLabel.text = s.name;
-    if (this.preview) this.preview.remove();
-    this.preview = Sprite(s.image)
-      .addChildTo(this)
-      .setPosition(SCREEN_WIDTH / 2, 280);
-    this.preview.width = 480;
-    this.preview.height = 270;
-  },
-
-  update: function (app) {
-    GamepadHub.poll();
-    var kb = app.keyboard;
-    var left = kb.getKeyDown('left') || kb.getKeyDown('a') || GamepadHub.down(0, 'left');
-    var right = kb.getKeyDown('right') || kb.getKeyDown('d') || GamepadHub.down(0, 'right');
-    if (left || right) {
-      var n = this.roster.length;
-      this.index = (this.index + (right ? 1 : -1) + n) % n;
-      SoundFx.play('ui_move');
-      this._refresh();
-    }
-    if (kb.getKeyDown('space') || kb.getKeyDown('g') || GamepadHub.startDown() || GamepadHub.down(0, 'light')) {
-      SoundFx.play('ui_ok');
-      var opts = Object.assign({}, this.options);
-      opts.stageId = this.roster[this.index].id;
-      opts.nextLabel = 'versus';
-      this.exit(opts);
-    }
   },
 });
 

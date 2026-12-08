@@ -54,7 +54,6 @@ phina.main(function () {
       { className: 'OptionScene', label: 'option', nextLabel: 'title' },
       { className: 'HowToScene', label: 'howto', nextLabel: 'title' },
       { className: 'SelectScene', label: 'select', nextLabel: 'versus' },
-      { className: 'StageSelectScene', label: 'stageselect', nextLabel: 'versus' },
       { className: 'VersusScene', label: 'versus', nextLabel: 'result' },
       { className: 'VersusScene', label: 'demo', nextLabel: 'title' },
       { className: 'GameResultScene', label: 'result', nextLabel: 'select' },

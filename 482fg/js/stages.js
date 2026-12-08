@@ -47,9 +47,20 @@ function getStage(id) {
   return STAGE_ROSTER[0];
 }
 
+var SHIBUYA_ID = 'dojo';
+
 function pickRandomStage() {
   var i = Math.floor(Math.random() * STAGE_ROSTER.length);
   return STAGE_ROSTER[i];
+}
+
+function pickNonShibuyaStage() {
+  var pool = [];
+  for (var i = 0; i < STAGE_ROSTER.length; i++) {
+    if (STAGE_ROSTER[i].id !== SHIBUYA_ID) pool.push(STAGE_ROSTER[i]);
+  }
+  if (!pool.length) return getStage(SHIBUYA_ID);
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function collectStageAssets(assets) {
