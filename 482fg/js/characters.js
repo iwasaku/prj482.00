@@ -57,8 +57,10 @@ var CHARACTER_ROSTER = [
     stats: { speed: 4.0, jump: -14.2, hp: 96 },
     moves: {
       hadou: {
-        projectileSpeed: 7,
-        projectileLife: 140,
+        damage: 7,
+        projectileSpeed: 12,
+        projectileLife: 80,
+        gaugeCost: 33,
       },
       kick: { boxW: 84, boxX: 72, damage: 11 },
       kick_heavy: { boxW: 92, boxX: 78, damage: 17 },

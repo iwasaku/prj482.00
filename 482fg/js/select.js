@@ -29,13 +29,13 @@ function loadGameOptions() {
     if (saved.roundTime === 30 || saved.roundTime === 60 || saved.roundTime === 99) GAME_OPTIONS.roundTime = saved.roundTime;
     else if (saved.roundTime === 'unlimited' || saved.roundTime === '∞') GAME_OPTIONS.roundTime = 'unlimited';
     if (typeof saved.bgm === 'boolean') GAME_OPTIONS.bgm = saved.bgm;
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function saveGameOptions() {
   try {
     localStorage.setItem('fg_options', JSON.stringify(GAME_OPTIONS));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 loadGameOptions();
@@ -218,8 +218,8 @@ phina.define('SelectScene', {
     this.p2Name.text = (this.cpuMode ? 'CPU  全キャラ' : '2P  ' + p2.name) + (this.p2Locked && !this.cpuMode ? '  OK' : '');
     this.p1Name.fill = p1.color;
     this.p2Name.fill = p2.color;
-    this.p1Meta.text = p1.title + '  SPD ' + p1.stats.speed + '  HP ' + p1.stats.hp;
-    this.p2Meta.text = p2.title + '  SPD ' + p2.stats.speed + '  HP ' + p2.stats.hp;
+    this.p1Meta.text = p1.title;
+    this.p2Meta.text = p2.title;
 
     for (var i = 0; i < this.cards.length; i++) {
       var card = this.cards[i];
