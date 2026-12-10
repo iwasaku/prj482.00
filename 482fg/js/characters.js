@@ -20,6 +20,8 @@ var CHARACTER_ROSTER = [
     color: '#3dcc66',
     hadou: 'hadou_murata',
     hadouPath: 'assets/image/hadou_murata.png',
+    hadouSs: 'hadou_murata_ss',
+    hadouOrigin: [0.68, 0.5],
     stage: 'night',
     stats: { speed: 4.2, jump: -14.5, hp: 100 },
     moves: {
@@ -48,6 +50,8 @@ var CHARACTER_ROSTER = [
     color: '#9b59d0',
     hadou: 'hadou_asumi',
     hadouPath: 'assets/image/hadou_asumi.png',
+    hadouSs: 'hadou_asumi_ss',
+    hadouOrigin: [0.68, 0.5],
     stage: 'noon',
     stats: { speed: 4.0, jump: -14.2, hp: 96 },
     moves: {
@@ -69,6 +73,8 @@ var CHARACTER_ROSTER = [
     color: '#ff8a3a',
     hadou: 'hadou_bunbun',
     hadouPath: 'assets/image/hadou_bunbun.png',
+    hadouSs: 'hadou_bunbun_ss',
+    hadouOrigin: [0.68, 0.5],
     stage: 'sunset',
     stats: { speed: 4.4, jump: -17.0, hp: 92 },
   },
@@ -84,6 +90,8 @@ var CHARACTER_ROSTER = [
     color: '#e45ab8',
     hadou: 'hadou_midare',
     hadouPath: 'assets/image/hadou_midare.png',
+    hadouSs: 'hadou_midare_ss',
+    hadouOrigin: [0.68, 0.5],
     stage: 'rain',
     stats: { speed: 5.2, jump: -15.2, hp: 88 },
     moves: {
@@ -104,6 +112,8 @@ var CHARACTER_ROSTER = [
     color: '#3aa0ff',
     hadou: 'hadou_yasui',
     hadouPath: 'assets/image/hadou_yasui.png',
+    hadouSs: 'hadou_yasui_ss',
+    hadouOrigin: [0.68, 0.5],
     stage: 'dojo',
     stats: { speed: 3.2, jump: -13.0, hp: 125 },
     moves: {
@@ -159,6 +169,9 @@ function collectCharacterAssets(base) {
     chara.image2p = img2p;
     if (chara.hadou) {
       assets.image[chara.hadou] = chara.hadouPath || ('assets/image/' + chara.hadou + '.png');
+    }
+    if (chara.hadouSs) {
+      assets.spritesheet[chara.hadouSs] = chara.hadouSsPath || ('assets/spritesheet/' + chara.hadouSs + '.json');
     }
     if (chara.ssPath) assets.spritesheet[chara.ss] = chara.ssPath;
     var voiceFiles = {

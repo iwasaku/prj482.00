@@ -51,12 +51,14 @@ phina.define('HadouShot', {
     this.vx = owner.facing * (move.projectileSpeed || 7);
     this.life = 80;
     this.hasHit = false;
-    // コアが進行方向側になるよう原点をずらす（シートは右向き・芯は右側）
-    this.origin.set(0.68, 0.5);
+    // 原点はキャラごとに指定（デフォルト 0.68, 0.5）
+    var ox = (owner.hadouOrigin && owner.hadouOrigin[0] != null) ? owner.hadouOrigin[0] : 0.68;
+    var oy = (owner.hadouOrigin && owner.hadouOrigin[1] != null) ? owner.hadouOrigin[1] : 0.5;
+    this.origin.set(ox, oy);
     this.scaleX = this.facing >= 0 ? 1 : -1;
     this.hitW = 36;
     this.hitH = 32;
-    this.anim = FrameAnimation('hadou_ss').attachTo(this);
+    this.anim = FrameAnimation(owner.hadouSs || 'hadou_ss').attachTo(this);
     this.anim.gotoAndPlay('fly');
   },
 

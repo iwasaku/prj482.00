@@ -68,7 +68,8 @@ var MOVES = {
     projectile: true,
     projectileDelay: 12,
     projectileSpeed: 7,
-    gaugeCost: 67,
+    //gaugeCost: 67,
+    gaugeCost: 0,
   },
   shoryu: {
     anim: 'attack_shoryu',
@@ -195,6 +196,8 @@ phina.define('Fighter', {
     this.debugHitboxes = options.debugHitboxes !== false;
     this.baseColor = options.color || '#3aa0ff';
     this.hadouImage = options.hadou || 'hadou';
+    this.hadouSs = options.hadouSs || 'hadou_ss';
+    this.hadouOrigin = options.hadouOrigin || [0.68, 0.5];
 
     this.anim = FrameAnimation(this.ssName).attachTo(this);
     this.anim.gotoAndPlay('idle');
