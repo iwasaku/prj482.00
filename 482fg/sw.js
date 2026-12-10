@@ -1,8 +1,10 @@
-const CACHE_NAME = '482-fighter-v33';
+const CACHE_NAME = '482-fighter-v34';
 
 const PRECACHE = [
   './',
   './index.html',
+  './hitbox-editor.html',
+  './spritesheet-editor.html',
   './manifest.webmanifest',
   './js/sound.js',
   './js/hitbox.js',
