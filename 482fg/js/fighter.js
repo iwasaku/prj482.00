@@ -68,8 +68,7 @@ var MOVES = {
     projectile: true,
     projectileDelay: 12,
     projectileSpeed: 7,
-    //gaugeCost: 67,
-    gaugeCost: 0,
+    gaugeCost: 67,
   },
   shoryu: {
     anim: 'attack_shoryu',
