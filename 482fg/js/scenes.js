@@ -640,7 +640,9 @@ phina.define('VersusScene', {
 
     if (this.demo) {
       var ids = [];
-      for (var ci = 0; ci < CHARACTER_ROSTER.length; ci++) ids.push(CHARACTER_ROSTER[ci].id);
+      for (var ci = 0; ci < CHARACTER_ROSTER.length; ci++) {
+        if (!CHARACTER_ROSTER[ci].sealed) ids.push(CHARACTER_ROSTER[ci].id);
+      }
       var i1 = Math.floor(Math.random() * ids.length);
       var i2 = Math.floor(Math.random() * ids.length);
       if (GAME_OPTIONS.rejectSameCharacter) {

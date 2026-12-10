@@ -47,7 +47,9 @@ function allowSameCharacter() {
 function buildCpuQueue(p1Id) {
   var ids = [];
   for (var i = 0; i < CHARACTER_ROSTER.length; i++) {
-    var id = CHARACTER_ROSTER[i].id;
+    var ch = CHARACTER_ROSTER[i];
+    if (ch.sealed) continue;
+    var id = ch.id;
     if (!allowSameCharacter() && id === p1Id) continue;
     ids.push(id);
   }
@@ -68,7 +70,7 @@ phina.define('SelectScene', {
   init: function (options) {
     this.superInit(options);
     this.backgroundColor = '#12151c';
-    this.roster = CHARACTER_ROSTER;
+    this.roster = CHARACTER_ROSTER.filter(function (c) { return !c.sealed; });
     this.cols = Math.min(6, this.roster.length);
     this.p1Index = 0;
     this.p2Index = Math.min(1, this.roster.length - 1);

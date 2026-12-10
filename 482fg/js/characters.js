@@ -33,6 +33,7 @@ var CHARACTER_ROSTER = [
         projectile: true,
         projectileDelay: 12,
         projectileSpeed: 7,
+        projectileLife: 140,
         gaugeCost: 67,
         voice: 'hadou_murata',
       },
@@ -55,6 +56,10 @@ var CHARACTER_ROSTER = [
     stage: 'noon',
     stats: { speed: 4.0, jump: -14.2, hp: 96 },
     moves: {
+      hadou: {
+        projectileSpeed: 7,
+        projectileLife: 140,
+      },
       kick: { boxW: 84, boxX: 72, damage: 11 },
       kick_heavy: { boxW: 92, boxX: 78, damage: 17 },
       low_kick: { boxW: 88, boxX: 72, damage: 10 },
@@ -77,6 +82,12 @@ var CHARACTER_ROSTER = [
     hadouOrigin: [0.68, 0.5],
     stage: 'sunset',
     stats: { speed: 4.4, jump: -17.0, hp: 92 },
+    moves: {
+      hadou: {
+        projectileSpeed: 7,
+        projectileLife: 140,
+      },
+    },
   },
   {
     id: 'midare',
@@ -95,6 +106,12 @@ var CHARACTER_ROSTER = [
     stage: 'rain',
     stats: { speed: 5.2, jump: -15.2, hp: 88 },
     moves: {
+      hadou: {
+        damage: 7,
+        projectileSpeed: 12,
+        projectileLife: 80,
+        gaugeCost: 33,
+      },
       light: { damage: 7, startup: 4, recovery: 8 },
       kick: { damage: 8, startup: 5 },
       kick_heavy: { damage: 15, startup: 9 },
@@ -115,8 +132,13 @@ var CHARACTER_ROSTER = [
     hadouSs: 'hadou_yasui_ss',
     hadouOrigin: [0.68, 0.5],
     stage: 'dojo',
+    sealed: true,
     stats: { speed: 3.2, jump: -13.0, hp: 125 },
     moves: {
+      hadou: {
+        projectileSpeed: 7,
+        projectileLife: 140,
+      },
       heavy: { damage: 18, startup: 12, knockback: 8.0 },
       low_kick: { damage: 10, knockback: 4.2 },
       low_kick_heavy: { damage: 17, knockback: 7.4 },

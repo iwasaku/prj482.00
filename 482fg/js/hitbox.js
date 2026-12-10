@@ -49,7 +49,7 @@ phina.define('HadouShot', {
     this.move = move;
     this.facing = owner.facing;
     this.vx = owner.facing * (move.projectileSpeed || 7);
-    this.life = 80;
+    this.life = move.projectileLife || 80;
     this.hasHit = false;
     // 原点はキャラごとに指定（デフォルト 0.68, 0.5）
     var ox = (owner.hadouOrigin && owner.hadouOrigin[0] != null) ? owner.hadouOrigin[0] : 0.68;

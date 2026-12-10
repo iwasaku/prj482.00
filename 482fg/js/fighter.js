@@ -68,6 +68,7 @@ var MOVES = {
     projectile: true,
     projectileDelay: 12,
     projectileSpeed: 7,
+    projectileLife: 80,
     gaugeCost: 67,
   },
   shoryu: {
